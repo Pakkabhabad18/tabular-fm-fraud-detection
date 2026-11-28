@@ -896,6 +896,24 @@ on Drive). Copied from the notebook printout at full precision.
 
 ---
 
+## 28 Nov: tables and figures rebuilt (notebook 04)
+
+Notebook 04 rerun on every saved run (964 runs: 524 foundation-model, 325 same-rows
+XGBoost, 75 full-data XGBoost, 40 XGBoost scale-curve). The zip from Colab was unpacked
+into `results/`.
+- `headline_table.csv`, `by_k_table.csv`, `paired_tests.csv`: unchanged apart from
+  floating-point noise (largest difference 3e-16). The new runs do not touch them: they
+  only use uniform contexts and full-data XGBoost.
+- `policy_table_tabiclv2.csv`: identical to the notebook 09 printout.
+- `fig4_policies.png`: now shows all ten policies.
+- W2 files now cover every policy. The new policies behave like balanced: at 0.172% with
+  1K rows they over-predict (mean predicted 0.040-0.050 against a true 0.0017) and prior
+  correction brings ECE to 0.0002-0.0007. The threshold tau = pi_1 fails the same way
+  (840-1,090 alerts for about 90 frauds at 10K rows).
+- `runs_all.csv` grew from 478 to 964 rows.
+
+---
+
 ## Open questions I am tracking
 
 - Does the small-context advantage (k ≤ 2K) hold on fresh contexts (confirmatory run) and on IEEE-CIS? Fresh contexts answered 26 Nov: yes by the fixed rule (13 of 18), but only with very few frauds. IEEE-CIS not run (future work).
