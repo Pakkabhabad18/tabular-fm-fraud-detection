@@ -57,10 +57,10 @@ of the report.
 
 ---
 
-## 17 Oct: setup and smoke test (task T1)
+## 17 Oct: setup (task T1)
 
 **What.** Set up the repo, pinned library versions, and wrote `models.py` so every
-notebook builds the models the same way. Ran a smoke test on a Colab T4.
+notebook builds the models the same way.
 
 **Problem I found while setting up.** The current `tabpfn` package (9.2.0) loads
 **TabPFN v3.5** by default, a different and gated model. Its default "v2" checkpoint
@@ -68,20 +68,6 @@ is also one that was fine-tuned on real datasets. My proposal describes TabPFN v
 pretrained on synthetic data only (Hollmann et al., Nature 2025), so I pinned the
 original checkpoint `tabpfn-v2-classifier.ckpt`. TabICL is pinned to
 `tabicl-classifier-v2-20260212.ckpt`.
-
-**What I got** (`results/smoke_test.json`, 10K rows, 4.9% fraud):
-
-| Model | PR-AUC | Seconds per 1K predictions at k = 10K | Peak GPU memory |
-| --- | --- | --- | --- |
-| TabPFN v2 | 0.938 | 5.1 | 4.9 GB |
-| TabICLv2 | 0.951 | 0.61 | 9.5 GB |
-| XGBoost (defaults) | 0.940 | ~0 | none |
-
-**What it means.** The scores only show the pipeline works (small sample, inflated
-fraud rate). The timing matters: TabICLv2 is about 8× faster than TabPFN v2, and
-both are thousands of times slower than tree inference. That is a deployment point
-for the report: a TFM at 5 s per 1,000 transactions cannot sit inline at card
-authorisation without batching.
 
 ---
 

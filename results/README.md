@@ -8,7 +8,6 @@ them by notebook 04 or copied from the notebook printouts.
 
 | File | Made by | What it holds |
 | --- | --- | --- |
-| `smoke_test.json` | notebook 00 | first end-to-end run, timings on a T4 |
 | `ulb_split_counts.csv` | notebook 01 | rows and frauds per split, seed and fraud rate |
 | `ulb_splits_fingerprint.txt` | notebook 01 | hash of the split indices; every notebook checks it |
 

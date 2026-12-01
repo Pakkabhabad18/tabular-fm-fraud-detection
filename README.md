@@ -6,6 +6,8 @@ Prakash Bhabad · IIIT Hyderabad · 2026
 
 > **Status (25 Nov 2026):** XGBoost and uniform-context foundation models done (5 seeds); first context-policy comparison done (TabICLv2); leakage, duplicate, memorisation and significance checks passed; mid-evaluation done ([slides](docs/mid_evaluation_slides.pdf)). Proposal: [`docs/proposal.pdf`](docs/proposal.pdf). Step-by-step record: [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md). Final submission: 30 Nov 2026.
 
+Where each piece of code lives, with clickable links: [`CODE_MAP.md`](CODE_MAP.md).
+
 ---
 
 ## The question
@@ -162,7 +164,7 @@ src/fraudicl/  project code
                  confirmatory decision rule, kNN diagnosis
   scale.py       W4: XGBoost on growing training sets, latency per transaction
 tests/         unit tests (python -m pytest tests -q)
-notebooks/     00 smoke test, 01 splits, 02 XGBoost, 03 foundation models (uniform context),
+notebooks/     00 walkthrough (the whole project in one short run), 01 splits, 02 XGBoost, 03 foundation models (uniform context),
                04 results, 05 context policies (W1), 06 sanity checks,
                07 test-mix control (why PR-AUC falls as fraud gets rarer),
                08 confirmatory small-context run and seeds 2-4 for the W1 policies,

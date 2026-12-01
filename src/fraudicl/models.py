@@ -53,7 +53,7 @@ def make_tabicl_v2(seed: int = 0, device: str | None = None) -> TabICLClassifier
 def make_xgboost(seed: int = 0, **params) -> XGBClassifier:
     """XGBoost with sensible starting values.
 
-    These defaults are only for the smoke test and quick checks. The real classical
+    These defaults are only for quick checks. The real classical
     arm replaces them with the best of 50 Optuna trials (task T4). Any keyword
     passed in overrides the default of the same name.
     """
