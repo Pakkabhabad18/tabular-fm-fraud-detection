@@ -8,6 +8,19 @@ Prakash Bhabad · IIIT Hyderabad · 2026
 
 Where each piece of code lives, with clickable links: [`CODE_MAP.md`](CODE_MAP.md).
 
+## Extension: access request triage (notebook 11)
+
+The same pipeline applied to a different rare decision: which requests for new access will a manager deny? Data: the public Amazon Employee Access requests (OpenML 4135, 32,769 real requests, 5.8% denied), stratified 60/20/20 splits, 5 seeds, every choice made on validation.
+
+| Result (test split, mean of 5 seeds) | Value |
+|---|---|
+| Tuned XGBoost PR-AUC (random order scores 0.058) | 0.456 |
+| Calibration error before and after isotonic calibration | 0.032 to 0.006 |
+| Queue read to catch about half of denials / 87% of denials | 6% / 48% |
+| TabICLv2 vs XGBoost with 5,000 labelled requests (TabICLv2 3 seeds, XGBoost 5) | 0.230 vs 0.264 |
+
+The few-labels advantage seen on fraud did not carry over to this data. A past denial is a manager's decision, not measured risk. Notebook: [`notebooks/11_access_request_triage.ipynb`](notebooks/11_access_request_triage.ipynb) · one-page PRD: [`docs/access_request_triage_prd.md`](docs/access_request_triage_prd.md) · prototype review screen (download and open): [`docs/access_triage_prototype_standalone.html`](docs/access_triage_prototype_standalone.html).
+
 ---
 
 ## The question
