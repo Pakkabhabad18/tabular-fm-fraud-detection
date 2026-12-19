@@ -4,7 +4,7 @@
 
 Prakash Bhabad · IIIT Hyderabad · 2026
 
-> **Status (25 Nov 2026):** XGBoost and uniform-context foundation models done (5 seeds); first context-policy comparison done (TabICLv2); leakage, duplicate, memorisation and significance checks passed; mid-evaluation done ([slides](docs/mid_evaluation_slides.pdf)). Proposal: [`docs/proposal.pdf`](docs/proposal.pdf). Step-by-step record: [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md). Final submission: 30 Nov 2026.
+> **Status (Dec 2026):** complete. All runs done over 5 seeds; final presentation given on 1 Dec 2026 ([slides](docs/SMAI_Final_Presentation.pdf)); final report submitted. Mid-evaluation slides: [`docs/mid_evaluation_slides.pdf`](docs/mid_evaluation_slides.pdf). Proposal: [`docs/proposal.pdf`](docs/proposal.pdf). Step-by-step record: [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md).
 
 Where each piece of code lives, with clickable links: [`CODE_MAP.md`](CODE_MAP.md).
 
@@ -146,13 +146,13 @@ Figures: [`results/figures/`](results/figures/) (fig 1 headline, fig 2 PR-AUC by
 | TabPFN v2 and TabICLv2 inference, context budgets 1K-10K | core | done |
 | Matched-budget XGBoost (same k rows) | core | done |
 | W1: uniform, stratified, balanced, kNN, ensembles of disjoint contexts | core | done for TabICLv2 (kNN and ensembles on 2-3 seeds) |
-| W1: hard-negative, PCA-based, clustering-based contexts | core / stretch | code done (26 Nov), runs in notebook 09 |
+| W1: hard-negative, PCA-based, clustering-based contexts | core / stretch | done (notebook 09) |
 | PR-AUC vs fraud-rate curve (success criterion ii) | core | done (fig 1) |
 | Ranked policy comparison with effect sizes (success criterion iii) | core | done (fig 4, `results/policy_table_tabiclv2.csv`) |
 | W2: ECE, reliability, τ = π₁ vs F1-best vs alert budget | extended | done |
-| W4: dataset-scale sweep, shot count, latency | extended | shot count done (k sweep); scale sweep and latency code done (26 Nov), runs in notebook 10 |
-| IEEE-CIS realism check | extended | after mid-eval |
-| W3: TFM embeddings into XGBoost | stretch | after mid-eval, if time allows |
+| W4: dataset-scale sweep, shot count, latency | extended | done (k sweep; scale curve to 50K context rows and latency in notebook 10) |
+| IEEE-CIS realism check | extended | not done (time) |
+| W3: TFM embeddings into XGBoost | stretch | not done (time) |
 | Paired bootstrap over 5 seeds | core | done, plus Holm correction and sanity checks (notebook 06) |
 
 Details, reasons and corrections: [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md). Expected evaluation questions: [`docs/EVAL_QA.md`](docs/EVAL_QA.md).

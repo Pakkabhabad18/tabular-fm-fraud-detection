@@ -244,11 +244,11 @@ training data.
   vector and alternates attention across the features of a row and across the rows of
   a feature. Test rows read the training rows but never influence each other. Built for
   up to 10,000 rows and 500 features; the cost grows with rows² × features, which is
-  why it is slow (5.1 s per 1,000 test rows at k = 10K).
+  why it is slow (about 40 s per 1,000 test rows at k = 10K on a T4).
 - TabICLv2 (Qu et al., 2026) first summarises each column, then compresses each row
   into one vector, and only then runs attention across rows, with the labels added to
   the context rows. Comparing rows as single vectors makes it about 8 times faster for
-  me (0.61 s per 1,000 rows). It was pretrained on tables up to 60K rows and uses a
+  me (about 5 s per 1,000 rows at k = 10K). It was pretrained on tables up to 60K rows and uses a
   rescaled attention so it can still pick out a few useful rows among thousands, which
   is the situation of 16 frauds in a 10K context.
 Papers: `SMAI Project/03_papers/`.
@@ -278,15 +278,15 @@ much worse than a random context here.
 
 **Q. Which TFM is better?**
 So far they are close in PR-AUC, with no consistent winner across fraud rates.
-TabICLv2 is about 8× faster (0.61 vs 5.1 seconds per 1,000 predictions at k = 10K),
-so it is the more practical one.
+TabICLv2 is about 8× faster (5.0 vs 40 seconds per 1,000 predictions at k = 10K on a
+T4 GPU, `results/latency.csv`), so it is the more practical one.
 
 **Q. Can a TFM be used in a real fraud system?**
-Not inline at card authorisation as is: 0.6-5 seconds per 1,000 transactions on a
-GPU is far slower than tree inference. It could fit in an offline review queue, or
-as a cold-start model for a new market with only a handful of labelled frauds,
-where it needs no training. The final report will give a verdict once latency is
-measured across dataset sizes (W4).
+Not inline at card authorisation. One transaction takes 4.8 s with TabICLv2 and a 10K
+context (36 s with TabPFN v2), against 0.59 ms for XGBoost on a CPU. In batches of
+1,000, TabICLv2 scores about 200 transactions a second, which is enough for an
+offline review queue. It could also serve as a cold-start model for a new market with
+only a handful of labelled frauds, where it needs no training (`results/latency.csv`).
 
 ---
 
@@ -362,22 +362,21 @@ Two things, both caught and fixed before drawing conclusions:
 Both are in `docs/PROJECT_LOG.md`, with the old results kept as `results/archive_*`.
 
 **Q. What are the main limitations?**
-- One real dataset for the main sweep (IEEE-CIS comes later as a realism check).
+- One real dataset for the main sweep (the IEEE-CIS realism check was not run).
 - Stratified rather than time-ordered splits.
 - XGBoost tuned on seed 0 and reused for seeds 1-4.
 - Only ~98 test frauds per split, so small differences can't be resolved.
 
 ---
 
-## What comes next
+## After the mid-evaluation
 
-**Q. What will you show at the final evaluation that isn't here yet?**
-- The remaining W1 policies from the proposal: hard-negative, PCA-based and clustering-based contexts, and seeds 2-4 for kNN and the ensembles.
-- A confirmatory run for the small-k advantage on fresh contexts, with the hypothesis fixed in advance.
-- Why kNN contexts fail, and whether per-cluster prior correction fixes them.
-- W4: score and prediction time as the training pool grows, against XGBoost.
-- The IEEE-CIS realism check.
-- W3 (frozen TabPFN embeddings into XGBoost) only if time allows; it's the stretch item.
+**Q. What was added after the mid-evaluation?**
+- The remaining W1 policies: hard-negative, PCA-based and clustering-based contexts (notebook 09).
+- A confirmatory run for the small-k advantage on fresh contexts, with the rule fixed in advance (notebook 08): 13 of 18 cells favour the foundation models, sign test p = 0.048, clear only at 0.172%.
+- Why kNN contexts fail (notebook 09). Per-group prior correction for them was not tried.
+- W4: score and prediction time as the training pool grows, against XGBoost (notebook 10).
+- Not done: the IEEE-CIS realism check and W3 (frozen TabPFN embeddings into XGBoost).
 
 **Q. What changed from the proposal?**
 - Compute: everything ran on a Colab T4, not the ADA cluster. Runs are saved one at a time to Drive so a disconnect only loses the current run.
